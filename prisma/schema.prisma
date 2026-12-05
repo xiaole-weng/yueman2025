@@ -17,7 +17,10 @@ model User {
   updatedAt    DateTime @updatedAt
 }
 
-model AppSetting { key String @id; value String }
+model AppSetting {
+  key   String @id
+  value String
+}
 
 model NavItem {
   id        Int      @id @default(autoincrement())

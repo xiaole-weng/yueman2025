@@ -1,0 +1,195 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  role         String   @default("user")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model AppSetting { key String @id; value String }
+
+model NavItem {
+  id        Int      @id @default(autoincrement())
+  label     String
+  path      String
+  icon      String?
+  sortOrder Int      @default(0)
+  visible   Boolean  @default(true)
+  isSystem  Boolean  @default(false)
+  ownerId   Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RecordHistory {
+  id        Int      @id @default(autoincrement())
+  tableName String
+  recordId  Int
+  snapshot  Json
+  changedBy Int?
+  changedAt DateTime @default(now())
+  reason    String?
+}
+
+model UserSheetLayout {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  sheetKey  String
+  order     Json
+  removed   Json
+  updatedAt DateTime @updatedAt
+  @@unique([userId, sheetKey])
+}
+
+model LayoutHistory {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  sheetKey  String
+  order     Json
+  removed   Json
+  changedAt DateTime @default(now())
+  reason    String?
+}
+
+model CustomColumn {
+  id        Int      @id @default(autoincrement())
+  ownerId   Int?
+  sheetKey  String
+  key       String
+  label     String
+  type      String   @default("text")
+  options   Json?
+  sortOrder Int      @default(0)
+  deletedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([sheetKey, key])
+}
+
+model Customer {
+  id             Int       @id @default(autoincrement())
+  ownerId        Int?
+  loanDate       DateTime?
+  endDate        DateTime?
+  name           String?
+  quota          Decimal?  @db.Decimal(14, 2)
+  principal      Decimal?  @db.Decimal(14, 2)
+  weeklyRenew    Decimal?  @db.Decimal(14, 2)
+  dailyRenew     Decimal?  @db.Decimal(14, 2)
+  profit         Decimal?  @db.Decimal(14, 2)
+  overdue        Decimal?  @db.Decimal(14, 2)
+  receivedAt     DateTime?
+  status         String?
+  remark         String?
+  phoneModel     String?
+  phoneCondition String?
+  idCard         String?
+  location       String?
+  imei           String?
+  agent          String?
+  commission     Decimal?  @db.Decimal(14, 2)
+  supervision    Int?
+  isAndroid      String?
+  cellStyles     Json?
+  customData     Json?
+  version        Int       @default(1)
+  deletedAt      DateTime?
+  deletedBy      Int?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  @@index([ownerId])
+}
+
+model AppleAccount {
+  id         Int       @id @default(autoincrement())
+  ownerId    Int?
+  account    String?
+  oldPwd     String?
+  newPwd     String?
+  date       DateTime?
+  user       String?
+  imei       String?
+  friend     String?
+  work       String?
+  parents    String?
+  birthDate  DateTime?
+  status     String?
+  cellStyles Json?
+  customData Json?
+  version    Int       @default(1)
+  deletedAt  DateTime?
+  deletedBy  Int?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  @@index([ownerId])
+}
+
+model HuaweiAccount {
+  id         Int       @id @default(autoincrement())
+  ownerId    Int?
+  account    String?
+  oldPwd     String?
+  newPwd     String?
+  user       String?
+  model      String?
+  imei       String?
+  status     String?
+  cellStyles Json?
+  customData Json?
+  version    Int       @default(1)
+  deletedAt  DateTime?
+  deletedBy  Int?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  @@index([ownerId])
+}
+
+model HonorAccount {
+  id         Int       @id @default(autoincrement())
+  ownerId    Int?
+  account    String?
+  oldPwd     String?
+  newPwd     String?
+  user       String?
+  model      String?
+  imei       String?
+  status     String?
+  cellStyles Json?
+  customData Json?
+  version    Int       @default(1)
+  deletedAt  DateTime?
+  deletedBy  Int?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  @@index([ownerId])
+}
+
+model XiaomiAccount {
+  id          Int       @id @default(autoincrement())
+  ownerId     Int?
+  phone       String?
+  account     String?
+  oldPwd      String?
+  newPwd      String?
+  user        String?
+  model       String?
+  imei        String?
+  hospital    String?
+  headTeacher String?
+  grandpa     String?
+  grandma     String?
+  status      String?
+  cellStyles  Json?
+  customData  Json?
+  version     Int       @default(1)
+  deletedAt   DateTime?
+  deletedBy   Int?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  @@index([ownerId])
+}
